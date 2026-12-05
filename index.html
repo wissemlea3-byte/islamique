@@ -1,0 +1,1226 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المراجعة التفاعلية - التربية الإسلامية (3 ابتدائي)</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط عربي واضح ومناسب للأطفال -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #a5f3fc 0%, #fde68a 50%, #fbcfe8 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            user-select: none;
+        }
+
+        /* تأثيرات حركية ناعمة ومرحة للأطفال */
+        .fade-in {
+            animation: fadeIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(4deg); }
+        }
+
+        .float-icon {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        .pulse-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .pulse-btn:hover {
+            transform: translateY(-2px);
+        }
+        .pulse-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fef3c7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbbf24;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col justify-between relative overflow-x-hidden">
+
+    <!-- عناصر زخرفية طفولية في الخلفية -->
+    <div class="fixed top-20 left-6 text-amber-400/40 text-5xl pointer-events-none float-icon hidden sm:block"><i class="fa-solid fa-star"></i></div>
+    <div class="fixed bottom-16 right-8 text-pink-400/40 text-6xl pointer-events-none float-icon hidden sm:block"><i class="fa-solid fa-cloud"></i></div>
+    <div class="fixed top-1/2 right-5 text-sky-400/40 text-4xl pointer-events-none float-icon hidden md:block"><i class="fa-solid fa-sparkles"></i></div>
+
+    <!-- الرأس العلوي (Header) -->
+    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white shadow-lg border-b-4 border-amber-300 sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-amber-300 text-indigo-900 flex items-center justify-center shadow-md text-2xl border-2 border-white float-icon">
+                    <i class="fa-solid fa-mosque"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-lg sm:text-2xl text-white drop-shadow-sm leading-tight">مُغامرة الحفظ الذكي ✨</h1>
+                    <p class="text-xs sm:text-sm text-amber-200 font-bold">التربية الإسلامية • أبطال السنة الثالثة ابتدائي</p>
+                </div>
+            </div>
+            
+            <!-- زر كتم/تشغيل المؤثرات الصوتية -->
+            <button id="soundToggleBtn" onclick="toggleSound()" class="px-3.5 py-2 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-sm border-2 border-white/40 text-white transition flex items-center gap-2 text-sm font-black shadow-sm" title="تفعيل أو كتم الصوت">
+                <i id="soundIcon" class="fa-solid fa-volume-high text-amber-300 text-base"></i>
+                <span class="hidden sm:inline">الصوت</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 relative z-10">
+
+        <!-- 1. شاشة البداية (Welcome Screen) -->
+        <section id="startScreen" class="bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-amber-300 p-6 sm:p-10 text-center fade-in">
+            <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-tr from-amber-400 to-orange-400 text-white flex items-center justify-center text-5xl shadow-lg border-4 border-amber-100 float-icon">
+                <i class="fa-solid fa-star-and-crescent"></i>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black text-indigo-900 mb-3">أهلاً بك يا بطل في تحدي النجوم! 🌟</h2>
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 font-bold leading-relaxed">
+                هل أنت مستعد لـ <span class="px-2.5 py-0.5 rounded-xl bg-pink-100 text-pink-600 font-black">24 تحدياً ممتعاً</span> في دروس التربية الإسلامية؟ اجمع النجوم واكتشف الدروس التي أتقنتها!
+            </p>
+
+            <!-- بطاقات الدروس المشمولة بألوان زاهية -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-right max-w-2xl mx-auto mb-8">
+                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-gradient-to-l from-sky-100 to-cyan-50 border-2 border-sky-300 shadow-sm">
+                    <span class="w-11 h-11 rounded-2xl bg-sky-500 text-white flex items-center justify-center font-black text-lg shrink-0 shadow">1</span>
+                    <span class="font-extrabold text-sky-950 text-sm sm:text-base">الإيمان بالله والإيمان بالملائكة</span>
+                </div>
+                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-gradient-to-l from-emerald-100 to-teal-50 border-2 border-emerald-300 shadow-sm">
+                    <span class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-black text-lg shrink-0 shadow">2</span>
+                    <span class="font-extrabold text-emerald-950 text-sm sm:text-base">الصُّحْبَةُ الحَسَنَةُ</span>
+                </div>
+                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-gradient-to-l from-amber-100 to-yellow-50 border-2 border-amber-300 shadow-sm">
+                    <span class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-black text-lg shrink-0 shadow">3</span>
+                    <span class="font-extrabold text-amber-950 text-sm sm:text-base">سُورَةُ الهُمَزَةِ ومعانيها</span>
+                </div>
+                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-gradient-to-l from-fuchsia-100 to-pink-50 border-2 border-fuchsia-300 shadow-sm">
+                    <span class="w-11 h-11 rounded-2xl bg-fuchsia-500 text-white flex items-center justify-center font-black text-lg shrink-0 shadow">4</span>
+                    <span class="font-extrabold text-fuchsia-950 text-sm sm:text-base">طُفولَةُ النَّبيِّ ﷺ</span>
+                </div>
+            </div>
+
+            <!-- إدخال اسم التلميذ -->
+            <div class="max-w-md mx-auto mb-7 bg-indigo-50/80 p-4 rounded-3xl border-2 border-indigo-200">
+                <label for="studentNameInput" class="block text-sm font-black text-indigo-800 mb-2">✏️ اكتب اسمك الجميل يا بطل:</label>
+                <input type="text" id="studentNameInput" placeholder="مثال: أمين / سارة..." class="w-full px-4 py-3 rounded-2xl border-2 border-indigo-300 focus:border-pink-500 focus:ring-4 focus:ring-pink-200 focus:outline-none text-center font-black text-lg text-indigo-900 bg-white transition">
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-btn w-full sm:w-auto px-12 py-4 rounded-3xl bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-xl sm:text-2xl shadow-xl shadow-orange-300/60 border-b-4 border-pink-700 flex items-center justify-center gap-3 mx-auto">
+                <i class="fa-solid fa-rocket"></i>
+                <span>انطلق في التحدي الآن!</span>
+            </button>
+        </section>
+
+        <!-- 2. شاشة الأسئلة (Quiz Screen) -->
+        <section id="quizScreen" class="hidden fade-in">
+            <!-- شريط التقدم والمعلومات -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-md border-4 border-sky-200 p-4 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span id="lessonBadge" class="px-4 py-1.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-book-open text-amber-300"></i>
+                        <span id="currentLessonTitle">عنوان الدرس</span>
+                    </span>
+                    <div class="flex items-center gap-2.5">
+                        <span id="questionTypeBadge" class="px-3.5 py-1.5 rounded-2xl bg-amber-300 text-amber-950 font-black text-xs shadow-sm">نوع السؤال</span>
+                        <span class="px-3.5 py-1.5 rounded-2xl bg-pink-100 text-pink-800 font-black text-xs sm:text-sm">
+                            السؤال <span id="currentQNum" class="text-pink-600 text-base">1</span> / <span id="totalQNum">24</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- شريط التقدم المرئي الملون -->
+                <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 via-pink-500 to-indigo-500 transition-all duration-500 rounded-full" style="width: 4%"></div>
+                </div>
+            </div>
+
+            <!-- بطاقة السؤال -->
+            <div class="bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-purple-200 p-6 sm:p-8">
+                <h3 id="questionText" class="text-xl sm:text-2xl font-black text-indigo-950 mb-6 leading-relaxed bg-indigo-50/70 p-4 rounded-2xl border-r-8 border-indigo-500">
+                    نص السؤال يظهر هنا...
+                </h3>
+
+                <!-- منطقة التفاعل الديناميكية حسب نوع السؤال -->
+                <div id="interactiveArea" class="space-y-4">
+                    <!-- يتم ملؤها عبر JavaScript -->
+                </div>
+
+                <!-- صندوق التغذية الراجعة (يظهر بعد التحقق من الإجابة) -->
+                <div id="feedbackBox" class="hidden mt-6 p-4 sm:p-5 rounded-3xl border-4 transition-all">
+                    <div class="flex items-start gap-3.5">
+                        <div id="feedbackIcon" class="text-3xl mt-0.5"></div>
+                        <div>
+                            <h4 id="feedbackTitle" class="font-black text-lg sm:text-xl mb-1"></h4>
+                            <p id="feedbackExplanation" class="text-sm sm:text-base font-bold leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم السفلية -->
+                <div class="mt-8 pt-5 border-t-2 border-dashed border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div class="px-4 py-2 rounded-2xl bg-amber-100 border-2 border-amber-300 text-amber-900 font-black text-sm sm:text-base flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-star text-amber-500 text-lg"></i>
+                        <span>نجومي: <span id="liveScore" class="text-orange-600 text-xl">0</span></span>
+                    </div>
+                    
+                    <div class="flex gap-3">
+                        <button id="checkAnswerBtn" onclick="verifyCurrentAnswer()" class="pulse-btn px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-black text-base sm:text-lg shadow-lg border-b-4 border-indigo-800 transition flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>تحقق من إجابتي</span>
+                        </button>
+                        
+                        <button id="nextQuestionBtn" onclick="goToNextQuestion()" class="hidden pulse-btn px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-base sm:text-lg shadow-lg border-b-4 border-teal-800 transition flex items-center gap-2">
+                            <span>السؤال التالي</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. شاشة النتائج والتقييم النهائي حسب العناوين (Results Screen) -->
+        <section id="resultsScreen" class="hidden fade-in space-y-6">
+            <!-- بطاقة النتيجة الإجمالية -->
+            <div class="bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-amber-300 p-6 sm:p-8 text-center">
+                <div id="trophyIcon" class="w-24 h-24 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-amber-300 to-yellow-500 text-white flex items-center justify-center text-5xl shadow-lg border-4 border-white float-icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-indigo-950 mb-2">
+                    رائع يا <span id="displayStudentName" class="text-pink-600">بطل</span>! 🎉
+                </h2>
+                <p class="text-slate-600 font-bold text-base sm:text-lg mb-6">لقد أنهيت التحدي بنجاح! انظر إلى نتيجتك وخريطة حفظك:</p>
+
+                <div class="inline-flex items-center gap-6 px-8 py-4 rounded-3xl bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border-2 border-indigo-200 mb-2 shadow-inner">
+                    <div>
+                        <div class="text-xs font-black text-indigo-500">مجموع النجوم</div>
+                        <div class="text-3xl sm:text-4xl font-black text-amber-500 flex items-center justify-center gap-1">
+                            <span id="finalScore">0</span><span class="text-slate-400 text-2xl">/</span><span id="finalTotal" class="text-indigo-900 text-2xl">24</span>
+                            <i class="fa-solid fa-star text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="h-12 w-0.5 bg-indigo-200"></div>
+                    <div>
+                        <div class="text-xs font-black text-pink-500">نسبة الإتقان</div>
+                        <div id="finalPercentage" class="text-3xl sm:text-4xl font-black text-pink-600">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- لوحة تصنيف العناوين بالألوان (أحمر - برتقالي - أخضر) -->
+            <div class="bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-sky-200 p-6 sm:p-8">
+                <h3 class="text-xl sm:text-2xl font-black text-indigo-950 mb-2 flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-map"></i></span>
+                    <span>خريطة الحفظ والمراجعة حسب العناوين</span>
+                </h3>
+                <p class="text-sm text-slate-600 font-bold mb-6">
+                    تساعدك هذه الألوان على معرفة الدروس التي تحتاج لإعادة الحفظ قبل الامتحان:
+                </p>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- 1. العناوين بالأحمر: لم يحفظ منها شيئاً (إعادة الحفظ ضرورية) -->
+                    <div class="rounded-3xl border-4 border-red-300 bg-red-50 p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center text-xl shadow">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-black text-red-900 text-lg sm:text-xl">عناوين بالأحمر: يجب إعادة حفظها من البداية</h4>
+                                <p class="text-xs font-bold text-red-700">التلميذ لم يحفظها بعد (أقل من 40%)</p>
+                            </div>
+                        </div>
+                        <div id="redLessonsList" class="space-y-3 mt-3">
+                            <!-- تُملأ تلقائياً -->
+                        </div>
+                    </div>
+
+                    <!-- 2. العناوين بالبرتقالي: يحتاج مراجعة وتثبيت -->
+                    <div class="rounded-3xl border-4 border-orange-300 bg-orange-50 p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-11 h-11 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl shadow">
+                                <i class="fa-solid fa-rotate"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-black text-orange-900 text-lg sm:text-xl">عناوين بالبرتقالي: يجب مراجعتها وتثبيتها</h4>
+                                <p class="text-xs font-bold text-orange-700">حفظ متوسط، تحتاج إلى مراجعة خفيفة (بين 40% و 79%)</p>
+                            </div>
+                        </div>
+                        <div id="orangeLessonsList" class="space-y-3 mt-3">
+                            <!-- تُملأ تلقائياً -->
+                        </div>
+                    </div>
+
+                    <!-- 3. العناوين بالأخضر: متمكن منها وممتاز -->
+                    <div class="rounded-3xl border-4 border-emerald-300 bg-emerald-50 p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-black text-emerald-900 text-lg sm:text-xl">عناوين بالأخضر: متمكن منها وممتاز! 🌟</h4>
+                                <p class="text-xs font-bold text-emerald-700">أحسنت يا بطل! حفظ متقن وإجابات صحيحة (80% فأكثر)</p>
+                            </div>
+                        </div>
+                        <div id="greenLessonsList" class="space-y-3 mt-3">
+                            <!-- تُملأ تلقائياً -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- زر إعادة الاختبار -->
+                <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-200 flex flex-wrap justify-center gap-4">
+                    <button onclick="restartQuiz()" class="pulse-btn px-9 py-4 rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 hover:from-indigo-700 hover:to-pink-600 text-white font-black text-lg sm:text-xl shadow-xl border-b-4 border-indigo-900 flex items-center gap-3">
+                        <i class="fa-solid fa-arrow-rotate-right"></i>
+                        <span>العب مرة أخرى لتحصل على كل النجوم!</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="text-center py-4 text-xs sm:text-sm font-black text-indigo-950/70">
+        منصة المراجعة الممتعة • التربية الإسلامية للسنة الثالثة ابتدائي 🇩🇿✨
+    </footer>
+
+    <!-- صندوق تنبيه مخصص (بديل alert) -->
+    <div id="customToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-indigo-900 border-2 border-amber-300 text-white px-6 py-3.5 rounded-2xl shadow-2xl font-black text-sm sm:text-base flex items-center gap-2.5 transition-all">
+        <i class="fa-solid fa-bell text-amber-300 text-lg"></i>
+        <span id="toastMessage">يرجى اختيار إجابة أولاً!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. نظام المؤثرات الصوتية المدمج (Web Audio API)
+        // ==========================================
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-amber-300 text-base';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-white/60 text-base';
+            }
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.linearRampToValueAtTime(170, now + 0.3);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                }
+            } catch (e) {
+                // تجاهل أخطاء الصوت في حال عدم التفاعل
+            }
+        }
+
+        // ==========================================
+        // 2. قاعدة بيانات الدروس والعناوين الفرعية الدقيقة
+        // ==========================================
+        // تم تقسيم الدروس إلى 6 عناوين رئيسية/فرعية دقيقة لتقييم حفظ التلميذ بدقة
+        const lessonTopics = {
+            "iman_allah": {
+                title: "الإيمان بالله تعالى",
+                summary: "الإيمان بالله هو التصديق والاعتراف بأن الله واحد لا شريك له، والمؤمن يعبده فيما أمره ويتباعد عما نهاه."
+            },
+            "iman_malaika": {
+                title: "الإيمان بالملائكة ووظائفهم",
+                summary: "الملائكة مخلوقات من نور، تطيع الله ولا تعصيه، منهم جبريل عليه السلام، ومن وظائفهم كتابة الحسنات والسيئات والدعاء للمؤمنين."
+            },
+            "sohba_hasana": {
+                title: "الصُّحْبَةُ الحَسَنَةُ",
+                summary: "اختيار الصديق الصالح إرضاء لله وسبيل لدخول الجنة، أما أصدقاء السوء فيفسدون الأخلاق ويضيعون الوقت والجهد والمال."
+            },
+            "surah_humazah_text": {
+                title: "حفظ سُورَةُ الهُمَزَةِ ومعلوماتها",
+                summary: "سورة الهمزة سورة مكية عدد آياتها 9 آيات، تحذر من جمع المال وتعداده والغفلة عن الآخرة."
+            },
+            "surah_humazah_meanings": {
+                title: "معاني مفردات سورة الهمزة والمعنى الإجمالي",
+                summary: "الهمزة: الساخر من الناس، اللمزة: المغتاب باللسان، الحطمة: نار جهنم. تحذر السورة من السخرية والغيبة."
+            },
+            "prophet_childhood": {
+                title: "طُفولَةُ النَّبيِّ ﷺ (مولده، نسبه، وكفالته)",
+                summary: "ولد يوم الإثنين 12 ربيع الأول عام الفيل (571م) بمكة. أبوه عبد الله، أمه آمنة، جده عبد المطلب، عمه أبو طالب، مرضعاته أمه ثم ثويبة ثم حليمة السعدية."
+            }
+        };
+
+        // ==========================================
+        // 3. بنك الأسئلة (24 سؤالاً متنوعاً تغطي كل الدروس)
+        // الأنواع: 'mcq' (اختيار من متعدد), 'tf' (صحيح أو خطأ), 'fill' (ملء الفراغ بالاختيار), 'classify' (تصنيف في جدول), 'order' (ترتيب)
+        // ==========================================
+        const questionsBank = [
+            // --- الدرس 1: الإيمان بالله ---
+            {
+                id: 1,
+                topic: "iman_allah",
+                type: "mcq",
+                typeLabel: "اختيار الإجابة الصحيحة",
+                question: "ما هو تعريف الإيمان بالله تعالى؟",
+                options: [
+                    "التصديق والاعتراف بأن الله واحد لا شريك له",
+                    "الاعتماد على الناس في كل الأمور",
+                    "معرفة أسماء الملائكة فقط"
+                ],
+                correctIndex: 0,
+                explanation: "الإيمان بالله هو التصديق والاعتراف بأن الله واحد لا شريك له."
+            },
+            {
+                id: 2,
+                topic: "iman_allah",
+                type: "fill",
+                typeLabel: "أكمل الفراغ بالكلمة المناسبة",
+                question: "أكمل العبارة: «المُؤْمِنُ يَعْبُدُ اللهَ فِيمَا ......... وَيَتَبَاعَدُ عَمَّا .........»",
+                sentenceParts: ["المُؤْمِنُ يَعْبُدُ اللهَ فِيمَا ", " وَيَتَبَاعَدُ عَمَّا ", "."],
+                wordBank: ["أَمَرَهُ", "نَهَاهُ", "نَسِيَهُ", "تَرَكَهُ"],
+                correctWords: ["أَمَرَهُ", "نَهَاهُ"],
+                explanation: "المؤمن يطيع الله ويعبده فيما أمره به، ويتباعد عما نهاه عنه."
+            },
+            {
+                id: 3,
+                topic: "iman_allah",
+                type: "tf",
+                typeLabel: "صحيح أم خطأ",
+                question: "المؤمن الحقيقي يطيع الله في السر والعلن ويبتعد عن كل ما نهى الله عنه.",
+                correctBool: true,
+                explanation: "إجابة صحيحة! لأن الإيمان بالله يظهر في طاعة أوامره واجتناب نواهيه."
+            },
+
+            // --- الدرس 2: الإيمان بالملائكة ---
+            {
+                id: 4,
+                topic: "iman_malaika",
+                type: "mcq",
+                typeLabel: "اختيار الإجابة الصحيحة",
+                question: "مِمَّ خَلَقَ اللهُ تعالى المَلائِكَةَ؟",
+                options: [
+                    "مِنْ طِينٍ",
+                    "مِنْ نُورٍ",
+                    "مِنْ نَارٍ"
+                ],
+                correctIndex: 1,
+                explanation: "الملائكة مخلوقات الله، خلقها من نور، تطيعه في كل شيء ولا تعصي له أمراً."
+            },
+            {
+                id: 5,
+                topic: "iman_malaika",
+                type: "tf",
+                typeLabel: "صحيح أم خطأ",
+                question: "الملائكة تطيع الله أحياناً وقد تعصي أمره أحياناً أخرى.",
+                correctBool: false,
+                explanation: "خطأ! الملائكة تطيع الله في كل شيء ولا تعصي له أمراً أبداً."
+            },
+            {
+                id: 6,
+                topic: "iman_malaika",
+                type: "classify",
+                typeLabel: "رتّب العبارات في الجدول",
+                question: "صنّف العبارات التالية في الجدول بين (من أسماء الملائكة) و (من وظائف الملائكة):",
+                categories: ["مِنْ بَيْنِ المَلَائِكَةِ", "مِنْ وَظَائِفِ المَلَائِكَةِ"],
+                items: [
+                    { text: "جِبْرِيلُ عَلَيْهِ السَّلَامُ", category: 0 },
+                    { text: "كِتَابَةُ الحَسَنَاتِ وَالسَّيِّئَاتِ", category: 1 },
+                    { text: "الدُّعَاءُ لِلْمُؤْمِنِينَ", category: 1 }
+                ],
+                explanation: "جبريل عليه السلام من الملائكة، ومن وظائف الملائكة: كتابة الحسنات والسيئات، والدعاء للمؤمنين."
+            },
+            {
+                id: 7,
+                topic: "iman_malaika",
+                type: "fill",
+                typeLabel: "أكمل الفراغ بالكلمة المناسبة",
+                question: "أكمل تعريف الإيمان بالملائكة:",
+                sentenceParts: ["هُوَ التَّصْدِيقُ بِأَنَّهَا مَخْلُوقَاتُ اللهِ، خَلَقَهَا مِنْ ", "، تُطِيعُهُ فِي كُلِّ شَيْءٍ وَلَا ", " لَهُ أَمْرًا."],
+                wordBank: ["نُورٍ", "تَعْصِي", "تُرَابٍ", "تَسْمَعُ"],
+                correctWords: ["نُورٍ", "تَعْصِي"],
+                explanation: "خلقها الله من نور، تطيعه في كل شيء ولا تعصي له أمراً."
+            },
+
+            // --- الدرس 3: الصحبة الحسنة ---
+            {
+                id: 8,
+                topic: "sohba_hasana",
+                type: "mcq",
+                typeLabel: "اختيار الإجابة الصحيحة",
+                question: "ماذا يحدث عندما أصاحب أصدقاء السوء؟",
+                options: [
+                    "تزداد حسناتي وأدخل الجنة",
+                    "تُفسد أخلاقي فأضيّع وقتي وجهدي ومالي",
+                    "أصبح محبوباً عند الله والناس"
+                ],
+                correctIndex: 1,
+                explanation: "عندما أصاحب أصدقاء السوء تُفسد أخلاقي فأضيع وقتي وجهدي ومالي."
+            },
+            {
+                id: 9,
+                topic: "sohba_hasana",
+                type: "tf",
+                typeLabel: "صحيح أم خطأ",
+                question: "اختيار الصديق الصالح إرضاءٌ لله تعالى وسبيلٌ لدخول الجنة.",
+                correctBool: true,
+                explanation: "صحيح! الصديق الصالح يعينك على الخير ويرضي الله عنك."
+            },
+            {
+                id: 10,
+                topic: "sohba_hasana",
+                type: "classify",
+                typeLabel: "صنّف في الجدول",
+                question: "رتّب العبارات التالية في الجدول المناسب (الصديق الصالح / صديق السوء):",
+                categories: ["الصَّدِيقُ الصَّالِحُ", "صَدِيقُ السُّوءِ"],
+                items: [
+                    { text: "إِرْضَاءٌ لِلَّهِ وَسَبِيلٌ لِدُخُولِ الجَنَّةِ", category: 0 },
+                    { text: "يُفْسِدُ أَخْلَاقِي", category: 1 },
+                    { text: "يُضَيِّعُ وَقْتِي وَجُهْدِي وَمَالِي", category: 1 },
+                    { text: "يُشَجِّعُنِي عَلَى الأَخْلَاقِ الحَسَنَةِ", category: 0 }
+                ],
+                explanation: "الإسلام دين الأخلاق الحسنة، يأمرنا باختيار الصديق الصالح والابتعاد عن الصاحب السيئ."
+            },
+            {
+                id: 11,
+                topic: "sohba_hasana",
+                type: "fill",
+                typeLabel: "ملء الفراغ",
+                question: "أكمل القاعدة من درس الصحبة الحسنة:",
+                sentenceParts: ["الإِسْلَامُ دِينُ الأَخْلَاقِ الحَسَنَةِ، لِذَلِكَ يَجِبُ عَلَيَّ أَنْ أَبْتَعِدَ عَنِ الصَّاحِبِ ", "، وَأُحْسِنَ اخْتِيَارَ ", "."],
+                wordBank: ["السَّيِّئِ", "الأَصْحَابِ", "الكَرِيمِ", "الأَلْعَابِ"],
+                correctWords: ["السَّيِّئِ", "الأَصْحَابِ"],
+                explanation: "يجب عليّ أن أبتعد عن الصاحب السيئ، وأحسن اختيار الأصحاب."
+            },
+
+            // --- الدرس 4: سورة الهمزة (الحفظ والمعلومات) ---
+            {
+                id: 12,
+                topic: "surah_humazah_text",
+                type: "mcq",
+                typeLabel: "اختيار الإجابة الصحيحة",
+                question: "ما هو نوع سورة الهمزة وكم عدد آياتها؟",
+                options: [
+                    "سورة مدنية وعدد آياتها 7 آيات",
+                    "سورة مكية وعدد آياتها 9 آيات",
+                    "سورة مكية وعدد آياتها 11 آية"
+                ],
+                correctIndex: 1,
+                explanation: "سورة الهمزة سورة مكية وعدد آياتها 9 آيات."
+            },
+            {
+                id: 13,
+                topic: "surah_humazah_text",
+                type: "fill",
+                typeLabel: "أكمل الآيات الكريمة",
+                question: "أكمل الآيات من سورة الهمزة:",
+                sentenceParts: ["«وَيْلٌ لِّكُلِّ هُمَزَةٍ ", " (1) الَّذِي جَمَعَ مَالًا وَ", " (2) يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ (3)»"],
+                wordBank: ["لُّمَزَةٍ", "عَدَّدَهُ", "مُؤْصَدَةٌ", "أَفْئِدَةِ"],
+                correctWords: ["لُّمَزَةٍ", "عَدَّدَهُ"],
+                explanation: "قال تعالى: ﴿وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ ۝ الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ﴾."
+            },
+            {
+                id: 14,
+                topic: "surah_humazah_text",
+                type: "order",
+                typeLabel: "رتّب الآيات الكريمة",
+                question: "رتّب الآيات التالية من سورة الهمزة من البداية إلى النهاية (اضغط على الآيات بالترتيب الصحيح):",
+                orderedItems: [
+                    "كَلَّا لَيُنبَذَنَّ فِي الْحُطَمَةِ",
+                    "وَمَا أَدْرَاكَ مَا الْحُطَمَةُ",
+                    "نَارُ اللَّهِ الْمُوقَدَةُ",
+                    "الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ"
+                ],
+                explanation: "الترتيب الصحيح: كلا لينبذن في الحطمة (4) وما أدراك ما الحطمة (5) نار الله الموقدة (6) التي تطلع على الأفئدة (7)."
+            },
+            {
+                id: 15,
+                topic: "surah_humazah_text",
+                type: "fill",
+                typeLabel: "أكمل ختام السورة",
+                question: "أكمل الآيتين الأخيرتين من سورة الهمزة:",
+                sentenceParts: ["«إِنَّهَا عَلَيْهِم ", " (8) فِي عَمَدٍ ", " (9)»"],
+                wordBank: ["مُّؤْصَدَةٌ", "مُّمَدَّدَةٍ", "مُوقَدَةٌ", "مُشْرِقَةٍ"],
+                correctWords: ["مُّؤْصَدَةٌ", "مُّمَدَّدَةٍ"],
+                explanation: "قال تعالى: ﴿إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ ۝ فِي عَمَدٍ مُّمَدَّدَةٍ﴾."
+            },
+
+            // --- الدرس 5: معاني مفردات سورة الهمزة والمعنى الإجمالي ---
+            {
+                id: 16,
+                topic: "surah_humazah_meanings",
+                type: "classify",
+                typeLabel: "اربط الكلمة بمعناها في الجدول",
+                question: "صنّف كل كلمة في مكانها المناسب حسب معناها في سورة الهمزة:",
+                categories: ["تَهْدِيدٌ بِالهَلَاكِ وَالعَذَابِ", "نَارُ جَهَنَّمَ", "يَظُنُّ"],
+                items: [
+                    { text: "وَيْلٌ", category: 0 },
+                    { text: "الحُطَمَةُ", category: 1 },
+                    { text: "يَحْسَبُ", category: 2 }
+                ],
+                explanation: "وَيْلٌ: تهديد بالهلاك والعذاب، الحُطَمَة: نار جهنم، يَحْسَبُ: يظن."
+            },
+            {
+                id: 17,
+                topic: "surah_humazah_meanings",
+                type: "mcq",
+                typeLabel: "اختيار الإجابة الصحيحة",
+                question: "ما الفرق بين (الهُمَزَة) و (اللُّمَزَة)؟",
+                options: [
+                    "الهمزة هو الذي يسخر من الناس، واللمزة هو الذي يغتاب الناس بالكلام واللسان",
+                    "الهمزة هو الصديق الصالح، واللمزة هو التاجر الأمين",
+                    "كلاهما بمعنى جمع المال فقط"
+                ],
+                correctIndex: 0,
+                explanation: "الهُمَزَة: هو الشخص الذي يسخر من الناس. اللُّمَزَة: يغتاب الناس بالكلام واللسان."
+            },
+            {
+                id: 18,
+                topic: "surah_humazah_meanings",
+                type: "tf",
+                typeLabel: "صحيح أم خطأ",
+                question: "يحذرنا الله في سورة الهمزة من ذكر عيوب الناس والتحدث عنهم بالسوء سواء بالكلام أو الإشارة.",
+                correctBool: true,
+                explanation: "صحيح! هذا هو المعنى الإجمالي لسورة الهمزة: التحذير من الغيبة والسخرية."
+            },
+
+            // --- الدرس 6: طفولة النبي صلى الله عليه وسلم ---
+            {
+                id: 19,
+                topic: "prophet_childhood",
+                type: "mcq",
+                typeLabel: "اختيار الإجابة الصحيحة",
+                question: "متى وأين وُلد نبينا محمد ﷺ؟",
+                options: [
+                    "يوم الإثنين 12 ربيع الأول عام الفيل (571م) في مكة المكرمة",
+                    "يوم الجمعة 10 محرم في المدينة المنورة",
+                    "يوم الأحد 12 رمضان في الطائف"
+                ],
+                correctIndex: 0,
+                explanation: "وُلد محمد ﷺ يوم الإثنين الثاني عشر من شهر ربيع الأول عام الفيل الموافق لـ 571م في قبيلة قريش بمكة المكرمة."
+            },
+            {
+                id: 20,
+                topic: "prophet_childhood",
+                type: "classify",
+                typeLabel: "رتّب في جدول النسب",
+                question: "صنّف أسماء عائلة النبي ﷺ في الجدول الصحيح:",
+                categories: ["أَبُوهُ وَأُمُّهُ", "جَدُّهُ وَعَمُّهُ"],
+                items: [
+                    { text: "عَبْدُ اللهِ بْنُ عَبْدِ المُطَّلِبِ", category: 0 },
+                    { text: "آمِنَةُ بِنْتُ وَهْبٍ", category: 0 },
+                    { text: "عَبْدُ المُطَّلِبِ", category: 1 },
+                    { text: "أَبُو طَالِبٍ", category: 1 }
+                ],
+                explanation: "أبوه: عبد الله، أمه: آمنة بنت وهب، جده: عبد المطلب، عمه: أبو طالب."
+            },
+            {
+                id: 21,
+                topic: "prophet_childhood",
+                type: "order",
+                typeLabel: "رتّب حسب التسلسل الزمني",
+                question: "رتّب مُرضعات النبي ﷺ بالترتيب الصحيح من الأولى إلى الثالثة:",
+                orderedItems: [
+                    "أُمُّهُ (آمِنَةُ بِنْتُ وَهْبٍ)",
+                    "ثُوَيْبَةُ",
+                    "حَلِيمَةُ السَّعْدِيَّةُ"
+                ],
+                explanation: "مُرضعاته ﷺ بالترتيب: أمه ثم ثويبة ثم حليمة السعدية."
+            },
+            {
+                id: 22,
+                topic: "prophet_childhood",
+                type: "fill",
+                typeLabel: "أكمل قصة كفالة النبي ﷺ",
+                question: "أكمل الفراغات في فقرة كفالة النبي ﷺ:",
+                sentenceParts: ["مَاتَ أَبُوهُ وَهُوَ فِي بَطْنِ أُمِّهِ، لَمَّا بَلَغَ ", " سَنَوَاتٍ تُوُفِّيَتْ أُمُّهُ فَكَفَلَهُ جَدُّهُ ", " إِلَى أَنْ تُوُفِّيَ فَتَوَلَّى كَفَالَتَهُ عَمُّهُ أَبُو طَالِبٍ."],
+                wordBank: ["سِتَّ", "عَبْدُ المُطَّلِبِ", "عَشْرَ", "حَمْزَةُ"],
+                correctWords: ["سِتَّ", "عَبْدُ المُطَّلِبِ"],
+                explanation: "توفيت أمه وعمره ست سنوات، فكفله جده عبد المطلب، وبعد وفاة جده كفله عمه أبو طالب."
+            },
+            {
+                id: 23,
+                topic: "prophet_childhood",
+                type: "tf",
+                typeLabel: "صحيح أم خطأ",
+                question: "تُوفي والد النبي ﷺ (عبد الله) بعد ولادة النبي بعشر سنوات.",
+                correctBool: false,
+                explanation: "خطأ! مات أبوه وهو في بطن أمه (قبل أن يولد)."
+            },
+            {
+                id: 24,
+                topic: "prophet_childhood",
+                type: "mcq",
+                typeLabel: "اختيار الإجابة الصحيحة",
+                question: "في أي قبيلة وُلد النبي محمد ﷺ؟",
+                options: [
+                    "قَبِيلَةِ قُرَيْشٍ",
+                    "قَبِيلَةِ الأَوْسِ",
+                    "قَبِيلَةِ ثَقِيفٍ"
+                ],
+                correctIndex: 0,
+                explanation: "وُلد النبي ﷺ في قبيلة قريش بمكة المكرمة."
+            }
+        ];
+
+        // ==========================================
+        // 4. متغيرات حالة الاختبار
+        // ==========================================
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let studentName = "بطل";
+        let isAnswered = false;
+        
+        // سجل النتائج لكل عنوان درس
+        let topicStats = {};
+
+        // متغيرات مؤقتة لإجابة السؤال الحالي
+        let userSelection = null; // لـ mcq و tf
+        let fillSlots = [];       // لـ fill
+        let classifyState = {};   // لـ classify { itemIndex: categoryIndex }
+        let selectedClassifyItem = null;
+        let orderSelection = [];  // لـ order
+
+        // ==========================================
+        // 5. دوال التحكم بالتنقل والواجهة
+        // ==========================================
+        function showToast(msg) {
+            const toast = document.getElementById('customToast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        function initStats() {
+            topicStats = {};
+            for (const key in lessonTopics) {
+                topicStats[key] = {
+                    title: lessonTopics[key].title,
+                    summary: lessonTopics[key].summary,
+                    total: 0,
+                    correct: 0
+                };
+            }
+            questionsBank.forEach(q => {
+                if (topicStats[q.topic]) {
+                    topicStats[q.topic].total++;
+                }
+            });
+        }
+
+        function startQuiz() {
+            playTone('click');
+            const nameVal = document.getElementById('studentNameInput').value.trim();
+            studentName = nameVal ? nameVal : "بطل";
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            initStats();
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function restartQuiz() {
+            playTone('click');
+            startQuiz();
+        }
+
+        // ==========================================
+        // 6. عرض السؤال الحالي حسب نوعه
+        // ==========================================
+        function renderQuestion() {
+            isAnswered = false;
+            userSelection = null;
+            fillSlots = [];
+            classifyState = {};
+            selectedClassifyItem = null;
+            orderSelection = [];
+
+            const q = questionsBank[currentQuestionIndex];
+            const topicInfo = lessonTopics[q.topic];
+
+            // تحديث الشريط العلوي
+            document.getElementById('currentLessonTitle').textContent = topicInfo.title;
+            document.getElementById('questionTypeBadge').textContent = q.typeLabel;
+            document.getElementById('currentQNum').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQNum').textContent = questionsBank.length;
+            document.getElementById('liveScore').textContent = score;
+
+            const progressPercent = ((currentQuestionIndex) / questionsBank.length) * 100;
+            document.getElementById('progressBar').style.width = `${Math.max(4, progressPercent)}%`;
+
+            // نص السؤال
+            document.getElementById('questionText').textContent = q.question;
+
+            // إخفاء التغذية الراجعة وإعادة ضبط الأزرار
+            const feedbackBox = document.getElementById('feedbackBox');
+            feedbackBox.classList.add('hidden');
+            document.getElementById('checkAnswerBtn').classList.remove('hidden');
+            document.getElementById('nextQuestionBtn').classList.add('hidden');
+
+            const area = document.getElementById('interactiveArea');
+            area.innerHTML = '';
+        // أ. اختيار من متعدد (MCQ) بألوان زاهية لكل خيار
+        function renderMCQ(q, container) {
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            const badgeColors = [
+                'bg-sky-500 text-white',
+                'bg-pink-500 text-white',
+                'bg-amber-500 text-white',
+                'bg-purple-500 text-white'
+            ];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `mcq-opt-${idx}`;
+                btn.className = "w-full text-right p-4 sm:p-5 rounded-2xl border-3 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/60 transition flex items-center gap-4 font-extrabold text-base sm:text-lg text-slate-800 shadow-sm";
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-2xl ${badgeColors[idx % 4]} flex items-center justify-center font-black text-lg shrink-0 transition shadow-sm" id="mcq-badge-${idx}">${letters[idx]}</span>
+                    <span class="leading-snug">${opt}</span>
+                `;
+                btn.onclick = () => {
+                    if (isAnswered) return;
+                    playTone('click');
+                    userSelection = idx;
+                    q.options.forEach((_, i) => {
+                        const el = document.getElementById(`mcq-opt-${i}`);
+                        if (i === idx) {
+                            el.className = "w-full text-right p-4 sm:p-5 rounded-2xl border-4 border-indigo-600 bg-indigo-100/80 transition flex items-center gap-4 font-black text-base sm:text-lg text-indigo-950 shadow-md scale-[1.01]";
+                        } else {
+                            el.className = "w-full text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 transition flex items-center gap-4 font-extrabold text-base sm:text-lg text-slate-700";
+                        }
+                    });
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // ب. صحيح أم خطأ (True/False) بألوان مبهجة
+        function renderTF(q, container) {
+            const grid = document.createElement('div');
+            grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4";
+
+            const choices = [
+                { val: true, label: "عِبَارَةٌ صَحِيحَةٌ", icon: "fa-check", baseBg: "bg-emerald-50/60 border-emerald-200", iconBg: "bg-emerald-500 text-white" },
+                { val: false, label: "عِبَارَةٌ خَاطِئَةٌ", icon: "fa-xmark", baseBg: "bg-rose-50/60 border-rose-200", iconBg: "bg-rose-500 text-white" }
+            ];
+
+            choices.forEach((c) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `tf-btn-${c.val}`;
+                btn.className = `p-6 rounded-3xl border-2 ${c.baseBg} hover:border-indigo-400 transition flex flex-col items-center justify-center gap-3 font-black text-xl text-slate-800 shadow-sm`;
+                btn.innerHTML = `
+                    <div class="w-16 h-16 rounded-2xl ${c.iconBg} flex items-center justify-center text-3xl shadow-md" id="tf-icon-${c.val}">
+                        <i class="fa-solid ${c.icon}"></i>
+                    </div>
+                    <span>${c.label}</span>
+                `;
+                btn.onclick = () => {
+                    if (isAnswered) return;
+                    playTone('click');
+                    userSelection = c.val;
+                    choices.forEach(item => {
+                        const b = document.getElementById(`tf-btn-${item.val}`);
+                        if (item.val === c.val) {
+                            b.className = "p-6 rounded-3xl border-4 border-indigo-600 bg-indigo-100 transition flex flex-col items-center justify-center gap-3 font-black text-xl text-indigo-950 shadow-lg scale-[1.02]";
+                        } else {
+                            b.className = `p-6 rounded-3xl border-2 ${item.baseBg} hover:border-indigo-400 transition flex flex-col items-center justify-center gap-3 font-black text-xl text-slate-700 opacity-80`;
+                        }
+                    });
+                };
+                grid.appendChild(btn);
+            });
+            container.appendChild(grid);
+        }
+
+        // ج. ملء الفراغ بالضغط على الكلمات (Fill in the blanks)
+        function renderFill(q, container) {
+            fillSlots = new Array(q.correctWords.length).fill(null);
+
+            // بناء الجملة مع الفراغات
+            const sentenceBox = document.createElement('div');
+            sentenceBox.className = "p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-amber-100/80 to-yellow-100/80 border-2 border-amber-300 text-lg sm:text-xl font-black leading-loose text-slate-800 shadow-inner";
+
+            q.sentenceParts.forEach((part, idx) => {
+                const spanText = document.createElement('span');
+                spanText.textContent = part;
+                sentenceBox.appendChild(spanText);
+
+                if (idx < q.correctWords.length) {
+                    const slotBtn = document.createElement('button');
+                    slotBtn.type = 'button';
+                    slotBtn.id = `fill-slot-${idx}`;
+                    slotBtn.className = "inline-flex items-center justify-center min-w-[115px] px-4 py-1 mx-1.5 rounded-2xl border-2 border-dashed border-pink-500 bg-white text-pink-600 font-black text-base sm:text-lg align-middle transition hover:bg-pink-50 shadow-sm";
+                    slotBtn.textContent = "........";
+                    slotBtn.title = "اضغط لإزالة الكلمة";
+                    slotBtn.onclick = () => {
+                        if (isAnswered) return;
+                        if (fillSlots[idx] !== null) {
+                            playTone('click');
+                            fillSlots[idx] = null;
+                            updateFillUI(q);
+                        }
+                    };
+                    sentenceBox.appendChild(slotBtn);
+                }
+            });
+
+            container.appendChild(sentenceBox);
+
+            // بنك الكلمات للاختيار
+            const bankLabel = document.createElement('p');
+            bankLabel.className = "text-sm font-black text-indigo-700 mt-4 mb-2";
+            bankLabel.innerHTML = '<i class="fa-solid fa-hand-pointer text-pink-500 ml-1"></i> اضغط على الكلمات الملونة لوضعها في الفراغ بالترتيب:';
+            container.appendChild(bankLabel);
+
+            const bankDiv = document.createElement('div');
+            bankDiv.className = "flex flex-wrap gap-3";
+            bankDiv.id = "fillWordBank";
+
+            const wordChipColors = [
+                "bg-sky-100 border-sky-400 text-sky-900 hover:bg-sky-200",
+                "bg-pink-100 border-pink-400 text-pink-900 hover:bg-pink-200",
+                "bg-emerald-100 border-emerald-400 text-emerald-900 hover:bg-emerald-200",
+                "bg-purple-100 border-purple-400 text-purple-900 hover:bg-purple-200"
+            ];
+
+            // خلط الكلمات للعرض
+            const shuffledWords = [...q.wordBank].sort(() => Math.random() - 0.5);
+            shuffledWords.forEach((word, wIdx) => {
+                const wBtn = document.createElement('button');
+                wBtn.type = 'button';
+                wBtn.dataset.word = word;
+                wBtn.className = `fill-word-btn pulse-btn px-5 py-2.5 rounded-2xl border-2 ${wordChipColors[wIdx % 4]} font-black text-base sm:text-lg shadow-sm transition`;
+                wBtn.textContent = word;
+                wBtn.onclick = () => {
+                    if (isAnswered) return;
+                    const emptySlotIndex = fillSlots.indexOf(null);
+                    if (emptySlotIndex !== -1) {
+                        playTone('click');
+                        fillSlots[emptySlotIndex] = word;
+                        updateFillUI(q);
+                    } else {
+                        showToast("كل الفراغات ممتلئة! اضغط على أي كلمة في الجملة لتغييرها.");
+                    }
+                };
+                bankDiv.appendChild(wBtn);
+            });
+
+            container.appendChild(bankDiv);
+        }
+
+        function updateFillUI(q) {
+            fillSlots.forEach((val, idx) => {
+                const slot = document.getElementById(`fill-slot-${idx}`);
+                if (val) {
+                    slot.textContent = val;
+                    slot.className = "inline-flex items-center justify-center min-w-[115px] px-4 py-1 mx-1.5 rounded-2xl border-2 border-solid border-indigo-600 bg-indigo-600 text-white font-black text-base sm:text-lg align-middle transition shadow";
+                } else {
+                    slot.textContent = "........";
+                    slot.className = "inline-flex items-center justify-center min-w-[115px] px-4 py-1 mx-1.5 rounded-2xl border-2 border-dashed border-pink-500 bg-white text-pink-600 font-black text-base sm:text-lg align-middle transition shadow-sm";
+                }
+            });
+
+            // تحديث حالة أزرار البنك
+            document.querySelectorAll('.fill-word-btn').forEach(btn => {
+                const w = btn.dataset.word;
+                if (fillSlots.includes(w)) {
+                    btn.classList.add('opacity-35', 'pointer-events-none', 'scale-95');
+                } else {
+                    btn.classList.remove('opacity-35', 'pointer-events-none', 'scale-95');
+                }
+            });
+        }
+
+        // د. تصنيف العبارات في جدول (Classify into Table) بأعمدة ملونة
+        function renderClassify(q, container) {
+            const instruction = document.createElement('p');
+            instruction.className = "text-sm font-black text-purple-800 bg-purple-100/80 px-4 py-2.5 rounded-2xl border-2 border-purple-200";
+            instruction.innerHTML = '<i class="fa-solid fa-hand-pointer text-pink-500 ml-1"></i> اضغط على البطاقة في الأعلى، ثم اضغط على العمود المناسب لها في الجدول:';
+            container.appendChild(instruction);
+
+            // منطقة العبارات غير المصنفة
+            const poolDiv = document.createElement('div');
+            poolDiv.id = "classifyPool";
+            poolDiv.className = "flex flex-wrap gap-2.5 p-4 rounded-3xl bg-amber-50/70 border-2 border-dashed border-amber-300 min-h-[75px]";
+            container.appendChild(poolDiv);
+
+            // الجدول (أعمدة التصنيف بألوان مميزة)
+            const colThemes = [
+                { header: "from-sky-500 to-blue-600", border: "border-sky-300", bg: "bg-sky-50/50" },
+                { header: "from-pink-500 to-rose-600", border: "border-pink-300", bg: "bg-pink-50/50" },
+                { header: "from-emerald-500 to-teal-600", border: "border-emerald-300", bg: "bg-emerald-50/50" }
+            ];
+
+            const gridCols = q.categories.length === 3 ? "grid-cols-1 md:grid-cols-3" : "grid-cols-1 sm:grid-cols-2";
+            const tableGrid = document.createElement('div');
+            tableGrid.className = `grid ${gridCols} gap-4 mt-4`;
+
+            q.categories.forEach((catTitle, catIdx) => {
+                const theme = colThemes[catIdx % 3];
+                const colCard = document.createElement('div');
+                colCard.className = `rounded-3xl border-3 ${theme.border} bg-white overflow-hidden flex flex-col cursor-pointer hover:scale-[1.01] transition shadow-md`;
+                colCard.onclick = () => {
+                    if (isAnswered) return;
+                    if (selectedClassifyItem !== null) {
+                        playTone('click');
+                        classifyState[selectedClassifyItem] = catIdx;
+                        selectedClassifyItem = null;
+                        updateClassifyUI(q);
+                    } else {
+                        showToast("اختر بطاقة من الأعلى أولاً ثم اضغط على العمود!");
+                    }
+                };
+
+                colCard.innerHTML = `
+                    <div class="bg-gradient-to-r ${theme.header} text-white font-black text-center py-3.5 px-3 text-sm sm:text-base shadow-sm">
+                        ${catTitle}
+                    </div>
+                    <div id="classify-col-${catIdx}" class="p-3 space-y-2.5 flex-grow min-h-[130px] ${theme.bg}">
+                    </div>
+                `;
+                tableGrid.appendChild(colCard);
+            });
+
+            container.appendChild(tableGrid);
+            updateClassifyUI(q);
+        }
+
+        function updateClassifyUI(q) {
+            const pool = document.getElementById('classifyPool');
+            pool.innerHTML = '';
+
+            q.categories.forEach((_, cIdx) => {
+                document.getElementById(`classify-col-${cIdx}`).innerHTML = '';
+            });
+
+            let unplacedCount = 0;
+            q.items.forEach((item, idx) => {
+                const assignedCat = classifyState[idx];
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                
+                if (assignedCat === undefined) {
+                    unplacedCount++;
+                    const isSelected = selectedClassifyItem === idx;
+                    chip.className = isSelected
+                        ? "px-4 py-2.5 rounded-xl bg-sky-600 text-white font-extrabold text-sm sm:text-base shadow-md ring-4 ring-sky-200 transition"
+                        : "px-4 py-2.5 rounded-xl bg-white border-2 border-slate-300 hover:border-sky-500 text-slate-800 font-bold text-sm sm:text-base shadow-sm transition";
+                    chip.textContent = item.text;
+                    chip.onclick = (e) => {
+                        e.stopPropagation();
+                        if (isAnswered) return;
+                        playTone('click');
+                        selectedClassifyItem = (selectedClassifyItem === idx) ? null : idx;
+                        updateClassifyUI(q);
+                    };
+                    pool.appendChild(chip);
+                } else {
+                    chip.className = "w-full text-right px-3.5 py-2.5 rounded-xl bg-sky-100 border border-sky-300 text-sky-950 font-bold text-sm flex items-center justify-between gap-2 transition hover:bg-rose-50 hover:border-rose-300";
+                    chip.innerHTML = `<span>${item.text}</span> <i class="fa-solid fa-xmark text-xs text-slate-500"></i>`;
+                    chip.title = "اضغط لإرجاع العبارة";
+                    chip.onclick = (e) => {
+                        e.stopPropagation();
+                        if (isAnswered) return;
+                        playTone('click');
+                        delete classifyState[idx];
+                        updateClassifyUI(q);
+                    };
+                    document.getElementById(`classify-col-${assignedCat}`).appendChild(chip);
+                }
+            });
+
+            if (unplacedCount === 0) {
+                pool.innerHTML = '<span class="text-emerald-700 font-bold text-sm m-auto"><i class="fa-solid fa-check ml-1"></i> تم توزيع جميع العبارات في الجدول! اضغط على "تحقق من إجابتي"</span>';
+            }
+        }
+
+        // هـ. ترتيب العناصر (Ordering)
+        function renderOrder(q, container) {
+            // خلط العناصر للعرض
+            const indices = q.orderedItems.map((_, i) => i).sort(() => Math.random() - 0.5);
+            // التأكد من أنها ليست مرتبة بالصدفة
+            if (indices.every((val, idx) => val === idx) && indices.length > 1) {
+                [indices[0], indices[1]] = [indices[1], indices[0]];
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.className = "space-y-4";
+
+            // منطقة الترتيب المختار
+            const targetBox = document.createElement('div');
+            targetBox.className = "p-4 rounded-2xl bg-emerald-50/60 border-2 border-emerald-200 space-y-2.5 min-h-[140px]";
+            targetBox.innerHTML = '<div class="text-xs font-black text-emerald-800 mb-2">الترتيب الذي اخترته (من 1 إلى ' + q.orderedItems.length + '):</div><div id="orderedTargetList" class="space-y-2"></div>';
+            wrapper.appendChild(targetBox);
+
+            // قائمة الاختيارات المتاحة
+            const sourceBox = document.createElement('div');
+            sourceBox.id = "orderSourceList";
+            sourceBox.className = "space-y-2.5";
+            wrapper.appendChild(sourceBox);
+
+            container.appendChild(wrapper);
+
+            // حفظ الترتيب العشوائي في خاصية مؤقتة
+            q._shuffledIndices = indices;
+            updateOrderUI(q);
+        }
+
+        function updateOrderUI(q) {
+            const targetList = document.getElementById('orderedTargetList');
+            const sourceList = document.getElementById('orderSourceList');
+            targetList.innerHTML = '';
+            sourceList.innerHTML = '';
+
+            if (orderSelection.length === 0) {
+                targetList.innerHTML = '<p class="text-sm text-slate-400 font-bold py-4 text-center">اضغط على العبارات في الأسفل بالترتيب الصحيح...</p>';
+            } else {
+                orderSelection.forEach((origIdx, stepIdx) => {
+                    const row = document.createElement('button');
+                    row.type = 'button';
+                    row.className = "w-full text-right p-3.5 rounded-xl bg-white border-2 border-emerald-500 text-slate-800 font-bold flex items-center justify-between gap-3 shadow-sm hover:bg-rose-50 transition";
+                    row.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-black flex items-center justify-center shrink-0">${stepIdx + 1}</span>
+                            <span class="text-base sm:text-lg">${q.orderedItems[origIdx]}</span>
+                        </div>
+                        <span class="text-xs text-rose-500 font-bold"><i class="fa-solid fa-rotate-left"></i> تراجع</span>
+                    `;
+                    row.onclick = () => {
+                        if (isAnswered) return;
+                        playTone('click');
+                        orderSelection.splice(stepIdx, 1);
+                        updateOrderUI(q);
+                    };
+                    targetList.appendChild(row);
+                });
+            }
+
+            q._shuffledIndices.forEach(origIdx => {
+                if (!orderSelection.includes(origIdx)) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = "w-full text-right p-4 rounded-xl bg-white border-2 border-slate-200 hover:border-sky-500 hover:bg-sky-50 text-slate-800 font-bold text-base sm:text-lg transition flex items-center gap-3";
+                    btn.innerHTML = `<i class="fa-solid fa-plus-circle text-sky-500"></i> <span>${q.orderedItems[origIdx]}</span>`;
+                    btn.onclick = () => {
+                        if (isAnswered) return;
+                        playTone('click');
+                        orderSelection.push(origIdx);
+                        updateOrderUI(q);
+                    };
+                    sourceList.appendChild(btn);
+                }
+            });
+        }
+
+        // ==========================================
+        // 7. التحقق من الإجابة وحساب النتيجة
+        // ==========================================
+        function verifyCurrentAnswer() {
+            if (isAnswered) return;
+            const q = questionsBank[currentQuestionIndex];
+            let isCorrect = false;
+
+            // 1. التحقق من اكتمال الإدخال وصحته حسب النوع
+            if (q.type === 'mcq') {
+                if (userSelection === null) {
+                    showToast("يرجى اختيار إجابة واحدة أولاً!");
+                    return;
+                }
+                isCorrect = (userSelection === q.correctIndex);
+                // تلوين الخيارات
+                q.options.forEach((_, idx) => {
+                    const el = document.getElementById(`mcq-opt-${idx}`);
+                    if (idx === q.correctIndex) {
+                        el.className = "w-full text-right p-4 sm:p-5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex items-center gap-4 font-bold text-base sm:text-lg text-emerald-900";
+                    } else if (idx === userSelection && !isCorrect) {
+                        el.className = "w-full text-right p-4 sm:p-5 rounded-2xl border-2 border-red-500 bg-red-50 flex items-center gap-4 font-bold text-base sm:text-lg text-red-900";
+                    }
+                });
+
+            } else if (q.type === 'tf') {
+                if (userSelection === null) {
+                    showToast("يرجى اختيار (صحيحة) أو (خاطئة) أولاً!");
+                    return;
+                }
+                isCorrect = (userSelection === q.correctBool);
+                [true, false].forEach(val => {
+                    const el = document.getElementById(`tf-btn-${val}`);
+                    if (val === q.correctBool) {
+                        el.className = "p-6 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex flex-col items-center justify-center gap-3 font-black text-xl text-emerald-900";
+                    } else if (val === userSelection && !isCorrect) {
+                        el.className = "p-6 rounded-2xl border-2 border-red-500 bg-red-50 flex flex-col items-center justify-center gap-3 font-black text-xl text-red-900";
+                    }
+                });
+
+            } else if (q.type === 'fill') {
+                if (fillSlots.includes(null)) {
+                    showToast("يرجى ملء جميع الفراغات بالكلمات المناسبة!");
+                    return;
+                }
+                isCorrect = fillSlots.every((word, idx) => word === q.correctWords[idx]);
+                fillSlots.forEach((word, idx) => {
+                    const slot = document.getElementById(`fill-slot-${idx}`);
+                    if (word === q.correctWords[idx]) {
+                        slot.className = "inline-flex items-center justify-center min-w-[110px] px-4 py-1 mx-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-100 text-emerald-900 font-black align-middle";
+                    } else {
+       
